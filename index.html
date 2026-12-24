@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AgneaX OS — A Linux desktop that feels instant</title>
+  <meta name="claude:search" content="AgneaX OS website: a dark landing page for a Linux desktop with app demos, install steps, screenshots, specs, trailer, FAQ and a founder section.">
   <meta name="description"
     content="AgneaX OS is a free Linux desktop with a floating dock, fast native apps and no telemetry. Download the ISO and try it live from a USB stick.">
   <meta property="og:type" content="website">
@@ -1045,6 +1046,67 @@
         transform: none
       }
     }
+  
+    .m-menu{display:none;position:relative}
+    .m-menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border-hi);border-radius:var(--r-sm);font-size:20px}
+    .m-menu summary::-webkit-details-marker{display:none}
+    .m-menu div{position:absolute;right:0;top:52px;min-width:200px;background:var(--surface-2);border:1px solid var(--border-hi);border-radius:var(--r-md);padding:8px;z-index:60}
+    .m-menu div a{display:block;padding:10px 14px}
+    .founder{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px}
+    .founder img{width:100%;max-width:260px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md)}
+    .founder div{flex:1 1 260px}
+    .founder p{color:var(--ink-2);margin:12px 0}
+    .founder a{color:var(--accent)}
+    @media(max-width:920px){.m-menu{display:block}.nav-actions{display:flex;gap:8px;align-items:center}}
+  
+    /* v2 polish */
+    .m-menu{position:static;order:2}
+    .m-menu summary{border:0;border-radius:50%;background:rgba(255,255,255,.07)}
+    .m-menu i,.m-menu i::before,.m-menu i::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s}
+    .m-menu i{position:relative}
+    .m-menu i::before,.m-menu i::after{content:"";position:absolute;left:0}
+    .m-menu i::before{transform:translateY(-6px)}.m-menu i::after{transform:translateY(6px)}
+    .m-menu[open] i{background:transparent}
+    .m-menu[open] i::before{transform:rotate(45deg)}.m-menu[open] i::after{transform:rotate(-45deg)}
+    .m-menu div{position:absolute;left:12px;right:12px;top:72px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#161922;border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+    .m-menu div a{padding:14px;border-radius:var(--r-sm);background:var(--surface-2);font-weight:600;font-size:15px}
+    h1{letter-spacing:-.04em}
+    .hero-stage{box-shadow:0 30px 90px rgba(37,99,235,.28),0 10px 60px rgba(249,115,22,.16)}
+    .hl-val{color:var(--accent)}
+    @media(max-width:920px){
+      .app-list{display:flex;overflow-x:auto;padding-bottom:8px;min-width:0}
+      .app-list li{flex:0 0 auto}
+      .tour-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(max-width:560px){
+      section{padding:52px 0}
+      .hero{padding:36px 0}
+      h1{font-size:2.6rem}
+      .hero-acts .btn{flex:1 1 100%}
+      .dock-strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}
+      .dock-pill{flex:0 0 auto}
+      .highlights{grid-template-columns:1fr 1fr;gap:10px}
+      .hl-card{padding:16px}.hl-val{font-size:1.15rem}
+      .gallery-grid{grid-template-columns:1fr 1fr;gap:10px}
+      .shot-cap{padding:8px 10px;font-size:12px}
+    }
+  
+    .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+    .dl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+    .dl-card small{font-size:13px;color:var(--ink-3)}
+    .dl-card p{color:var(--ink-2);margin:8px 0}
+    .dl-card h4{margin:18px 0 8px;font-size:14px}
+    .dl-row{display:flex;flex-wrap:wrap;gap:8px}
+    .dl-all{color:var(--accent)}
+    @media(max-width:1120px){.nav-links{display:none}.m-menu{display:block}}
+  
+    .founder div{flex:0 1 420px}
+    .more-shots{display:none}
+    @media(max-width:560px){
+      .gallery-grid.less .shot-card:nth-child(n+9){display:none}
+      .gallery-grid.less+.more-shots{display:flex;width:100%;margin-top:16px}
+      .chap-list{grid-template-columns:1fr 1fr}
+    }
   </style>
 </head>
 
@@ -1062,9 +1124,13 @@
         <a href="#needs">Specs</a>
         <a href="#trailer">Trailer</a>
         <a href="#faq">FAQ</a>
+        <a href="#downloads">Downloads</a><a href="#founder">Founder</a>
         <a href="https://github.com/agneax/agneax-os-docs" target="_blank" rel="noopener">Docs</a>
       </nav>
       <div class="nav-actions">
+        <details class="m-menu"><summary aria-label="Menu"><i></i></summary><div>
+          <a href="#tour">Apps</a><a href="#install">Install</a><a href="#screens">Screenshots</a><a href="#needs">Specs</a><a href="#trailer">Trailer</a><a href="#faq">FAQ</a><a href="#downloads">Downloads</a><a href="#founder">Founder</a><a href="https://github.com/agneax/agneax-os-docs" target="_blank" rel="noopener">Docs</a>
+        </div></details>
         <a class="btn btn--primary btn--sm"
           href="https://github.com/agneax/agneax-os-docs/releases/download/agneax-beta-v3/AgneaX-beta-v3-amd64.iso"
           download="AgneaX-beta-v3-amd64.iso">
@@ -1470,7 +1536,7 @@ Mac       shasum -a 256 AgneaX-beta-v3-amd64.iso</code></pre>
           <button class="pill" data-scat="apps" aria-pressed="false" type="button">Apps</button>
           <button class="pill" data-scat="system" aria-pressed="false" type="button">Settings &amp; System</button>
         </div>
-        <div class="gallery-grid" id="gallery">
+        <div class="gallery-grid less" id="gallery">
           <figure class="shot-card" data-scat="desktop">
             <div class="shot-thumb"><img
                 src="assets/img_007.webp"
@@ -1634,6 +1700,7 @@ Mac       shasum -a 256 AgneaX-beta-v3-amd64.iso</code></pre>
             <figcaption class="shot-cap">Camera viewer</figcaption>
           </figure>
         </div>
+        <button class="btn more-shots" type="button">Show all screenshots</button>
       </div>
     </section>
 
@@ -1814,6 +1881,13 @@ Mac       shasum -a 256 AgneaX-beta-v3-amd64.iso</code></pre>
         </div>
       </div>
     </section>
+
+    <section id="downloads"><div class="container"><div class="sec-head"><h2>More apps from AgneaX.</h2><p class="lead">Download directly for your device.</p></div><div class="dl-grid"><div class="dl-card"><h3>Quick Sender <small>v1.0.4</small></h3><p>Share files over your local Wi-Fi. No internet or account needed.</p><h4>Android</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-android-arm64-v8a.apk" target="_blank" rel="noopener">APK (most phones)</a><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-android-armeabi-v7a.apk" target="_blank" rel="noopener">APK 32-bit</a><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-android-x86_64.apk" target="_blank" rel="noopener">APK x86_64</a></div><h4>Windows</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-windows-x64-setup.exe" target="_blank" rel="noopener">Installer</a><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-windows-x64-portable.zip" target="_blank" rel="noopener">Portable</a></div><h4>macOS</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-macos.zip" target="_blank" rel="noopener">ZIP</a></div><h4>Linux</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-linux-x64.deb" target="_blank" rel="noopener">.deb</a><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-linux-x64.tar.gz" target="_blank" rel="noopener">tar.gz</a><a class="btn btn--sm" href="https://github.com/agneax/quick-sender/releases/download/v1.0.4/QuickSender-1.0.4-cli-linux-x64.tar.gz" target="_blank" rel="noopener">CLI</a></div><p><a class="dl-all" href="https://github.com/agneax/quick-sender/releases/latest" target="_blank" rel="noopener">All releases</a></p></div><div class="dl-card"><h3>Raagnix <small>v1.2.15</small></h3><p>A native desktop and mobile music player.</p><h4>Android</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-Music-1.2.15-android.apk" target="_blank" rel="noopener">APK</a></div><h4>Windows</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-Music-1.2.15-windows-amd64-setup.exe" target="_blank" rel="noopener">Installer</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-Music-1.2.15-windows-amd64-portable.zip" target="_blank" rel="noopener">Portable</a></div><h4>macOS</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-Music-1.2.15-macos-universal.dmg" target="_blank" rel="noopener">DMG</a></div><h4>Linux (Intel/AMD 64-bit)</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/raagnix_1.2.15_amd64.deb" target="_blank" rel="noopener">.deb</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-1.2.15-linux-amd64.rpm" target="_blank" rel="noopener">.rpm</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-1.2.15-linux-amd64.AppImage" target="_blank" rel="noopener">AppImage</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-1.2.15-linux-amd64.flatpak" target="_blank" rel="noopener">Flatpak</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/raagnix-1.2.15-linux-amd64.tar.gz" target="_blank" rel="noopener">tar.gz</a></div><h4>Linux (ARM64)</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/raagnix_1.2.15_arm64.deb" target="_blank" rel="noopener">.deb</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-1.2.15-linux-arm64.rpm" target="_blank" rel="noopener">.rpm</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-1.2.15-linux-arm64.AppImage" target="_blank" rel="noopener">AppImage</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/Raagnix-1.2.15-linux-arm64.flatpak" target="_blank" rel="noopener">Flatpak</a><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/raagnix-1.2.15-linux-arm64.tar.gz" target="_blank" rel="noopener">tar.gz</a></div><h4>Checksums</h4><div class="dl-row"><a class="btn btn--sm" href="https://github.com/agneax/raagnix/releases/download/v1.2.15/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></div><p><a class="dl-all" href="https://github.com/agneax/raagnix/releases/latest" target="_blank" rel="noopener">All releases</a></p></div></div></div></section>
+
+    <section id="founder"><div class="container founder">
+      <img src="assets/founder.jpg" alt="Shivam Mishra" loading="lazy">
+      <div><h2>Shivam Mishra</h2><p>Founder of AgneaX OS, AI and full stack developer.</p><a href="https://devmshivam.netlify.app/" target="_blank" rel="noopener">Visit my portfolio</a></div>
+    </div></section>
 
     <section>
       <div class="container">
@@ -2024,6 +2098,12 @@ Mac       shasum -a 256 AgneaX-beta-v3-amd64.iso</code></pre>
       });
     });
   </script>
+<script>document.querySelectorAll(".m-menu a").forEach(a=>a.onclick=()=>a.closest("details").open=false)</script>
+<script>
+const openAll=()=>document.querySelector("#gallery").classList.remove("less");
+document.querySelector(".more-shots").addEventListener("click",openAll);
+document.querySelectorAll("#screen-filters .pill").forEach(p=>p.addEventListener("click",openAll));
+</script>
 </body>
 
 </html>
